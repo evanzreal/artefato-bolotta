@@ -44,6 +44,30 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 .reset-btn{margin:8px 18px 18px;padding:9px;background:var(--dew);border:1px solid var(--mist);border-radius:8px;color:var(--pine);font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer;transition:background .2s;font-weight:500;}
 .reset-btn:hover{background:var(--mist);}
 
+/* MODE TOGGLE */
+.mode-toggle{display:flex;margin:0 18px 14px;gap:4px;background:#f3f4f6;border-radius:10px;padding:3px;}
+.mode-btn{flex:1;padding:7px 6px;border:none;border-radius:8px;font-size:11px;font-family:'Outfit',sans-serif;font-weight:600;cursor:pointer;transition:all .18s;color:var(--stone);background:transparent;letter-spacing:.01em;}
+.mode-btn.active{background:#fff;color:var(--forest);box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.mode-badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-left:5px;vertical-align:middle;}
+.mode-badge.receptivo{background:#dbeafe;color:#1e40af;}
+.mode-badge.ativo{background:#fef3c7;color:#92400e;}
+
+/* OUTBOUND PANEL */
+.outbound-panel{padding:0 18px 14px;}
+.outbound-title{font-size:11px;color:var(--stone);line-height:1.5;margin-bottom:10px;}
+.outbound-card{border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;margin-bottom:8px;}
+.outbound-card-head{padding:10px 12px 8px;background:#f9fafb;border-bottom:1px solid #f0f0f0;}
+.outbound-card-title{font-size:12px;font-weight:700;color:var(--forest);margin-bottom:2px;}
+.outbound-card-desc{font-size:10px;color:var(--stone);line-height:1.4;}
+.outbound-card-body{padding:8px 12px 10px;}
+.outbound-field{display:flex;justify-content:space-between;font-size:10px;padding:2px 0;border-bottom:1px dashed #f0f0f0;}
+.outbound-field:last-child{border-bottom:none;}
+.outbound-field-key{color:var(--stone);}
+.outbound-field-val{color:var(--ink);font-weight:500;text-align:right;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.outbound-fire{width:100%;margin-top:8px;padding:8px;background:var(--pine);border:none;border-radius:8px;color:#fff;font-size:12px;font-family:'Outfit',sans-serif;font-weight:600;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.outbound-fire:hover{background:var(--forest);}
+.outbound-fire:disabled{background:#9ca3af;cursor:default;}
+
 /* CHAT AREA */
 .chat-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;}
 .chat-topbar{padding:12px 20px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:10px;flex-shrink:0;}
@@ -51,6 +75,7 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 .agent-name{font-size:14px;font-weight:600;color:var(--forest);}
 .agent-status{font-size:11px;color:var(--sage);display:flex;align-items:center;gap:4px;}
 .agent-status::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sage);}
+.topbar-badge{margin-left:auto;}
 
 /* MESSAGES */
 .messages{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:8px;background:#ECE5DD;}
@@ -63,6 +88,7 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 .bubble{max-width:72%;padding:9px 13px;border-radius:8px;font-size:13.5px;line-height:1.55;position:relative;word-break:break-word;}
 .bubble.bot{background:#fff;color:#111;border-radius:0 8px 8px 8px;box-shadow:0 1px 2px rgba(0,0,0,.1);}
 .bubble.user{background:#DCF8C6;color:#111;border-radius:8px 0 8px 8px;box-shadow:0 1px 2px rgba(0,0,0,.1);}
+.bubble.system{background:#fff8e1;color:#6b4c00;border-radius:8px;border:1px solid #ffe082;max-width:85%;font-size:12px;font-style:italic;}
 .bubble-sender{font-size:10px;font-weight:700;color:var(--pine);margin-bottom:3px;}
 .bubble-time{font-size:10px;color:#999;text-align:right;margin-top:3px;}
 .bubble-time .ticks{color:#34B7F1;}
@@ -96,6 +122,12 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 .quick-btn{padding:9px 16px;background:#fff;border:1px solid #e5e7eb;border-radius:20px;font-size:12px;color:var(--forest);cursor:pointer;transition:all .15s;text-align:center;font-family:'Outfit',sans-serif;}
 .quick-btn:hover{background:var(--dew);border-color:var(--mist);}
 
+/* EMPTY STATE — ATIVO */
+.empty-state-ativo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--stone);padding:32px;text-align:center;}
+.empty-state-ativo .empty-icon{width:64px;height:64px;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;}
+.empty-state-ativo .empty-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--forest);}
+.empty-state-ativo .empty-desc{font-size:13px;line-height:1.6;max-width:280px;color:var(--stone);}
+
 /* MOBILE */
 @media(max-width:768px){
   .sidebar{display:none;}
@@ -128,14 +160,72 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
       <p><span class="status-dot"></span>Online · Pronto para atendimento</p>
     </div>
 
-    <div class="sidebar-section">
-      <div class="sidebar-label">Fases do Atendimento</div>
-      <div class="phase-item" id="phase-1"><div class="phase-dot" style="background:#52B788"></div>1 · Boas-vindas</div>
-      <div class="phase-item" id="phase-2"><div class="phase-dot" style="background:#74C69D"></div>2 · Captura de E-mail</div>
-      <div class="phase-item" id="phase-3"><div class="phase-dot" style="background:#D4A853"></div>3 · Apresentar Produtos</div>
-      <div class="phase-item" id="phase-4"><div class="phase-dot" style="background:#C9705A"></div>4 · Agente Especialista</div>
-      <div class="phase-item" id="phase-5"><div class="phase-dot" style="background:#2D6A4F"></div>5 · Qualificação</div>
-      <div class="phase-item" id="phase-6"><div class="phase-dot" style="background:#1a3d2b"></div>6 · Encerramento</div>
+    <!-- MODE TOGGLE -->
+    <div style="padding:14px 18px 4px;">
+      <div class="sidebar-label">Modo de Teste</div>
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btn-receptivo" onclick="setMode('receptivo')">📥 Receptivo</button>
+        <button class="mode-btn" id="btn-ativo" onclick="setMode('ativo')">📤 Ativo</button>
+      </div>
+    </div>
+
+    <!-- RECEPTIVO: fases do atendimento -->
+    <div id="panel-receptivo">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Fases do Atendimento</div>
+        <div class="phase-item" id="phase-1"><div class="phase-dot" style="background:#52B788"></div>1 · Boas-vindas</div>
+        <div class="phase-item" id="phase-2"><div class="phase-dot" style="background:#74C69D"></div>2 · Captura de E-mail</div>
+        <div class="phase-item" id="phase-3"><div class="phase-dot" style="background:#D4A853"></div>3 · Apresentar Produtos</div>
+        <div class="phase-item" id="phase-4"><div class="phase-dot" style="background:#C9705A"></div>4 · Agente Especialista</div>
+        <div class="phase-item" id="phase-5"><div class="phase-dot" style="background:#2D6A4F"></div>5 · Qualificação</div>
+        <div class="phase-item" id="phase-6"><div class="phase-dot" style="background:#1a3d2b"></div>6 · Encerramento</div>
+      </div>
+    </div>
+
+    <!-- ATIVO: outbound cards -->
+    <div id="panel-ativo" style="display:none;">
+      <div class="outbound-panel">
+        <p class="outbound-title">Simule um lead que chegou via formulário. O agente receberá os dados e iniciará a qualificação ativa.</p>
+
+        <!-- Card Aniversário -->
+        <div class="outbound-card">
+          <div class="outbound-card-head">
+            <div class="outbound-card-title">🎉 Lead de Aniversário</div>
+            <div class="outbound-card-desc">Responsável preencheu formulário de festa</div>
+          </div>
+          <div class="outbound-card-body">
+            <div class="outbound-field"><span class="outbound-field-key">Responsável</span><span class="outbound-field-val">Juliana Momo</span></div>
+            <div class="outbound-field"><span class="outbound-field-key">Criança</span><span class="outbound-field-val">Victoria, 11 anos</span></div>
+            <div class="outbound-field"><span class="outbound-field-key">Escola</span><span class="outbound-field-val">Maple Bear</span></div>
+            <div class="outbound-field"><span class="outbound-field-key">Data</span><span class="outbound-field-val">02/05/2026</span></div>
+            <div class="outbound-field"><span class="outbound-field-key">Opção</span><span class="outbound-field-val">Sunset 15h–19h</span></div>
+            <div class="outbound-field"><span class="outbound-field-key">Crianças / Adultos</span><span class="outbound-field-val">8 / 2</span></div>
+            <button class="outbound-fire" id="fire-niver" onclick="fireOutbound('niver')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Iniciar atendimento ativo
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Colônia -->
+        <div class="outbound-card">
+          <div class="outbound-card-head">
+            <div class="outbound-card-title">🏕️ Lead de Colônia</div>
+            <div class="outbound-card-desc">Responsável preencheu formulário de colônia</div>
+          </div>
+          <div class="outbound-card-body">
+            <div class="outbound-field"><span class="outbound-field-key">Responsável</span><span class="outbound-field-val">Nome do Responsável</span></div>
+            <div class="outbound-field"><span class="outbound-field-key">Criança</span><span class="outbound-field-val">Nome, 8 anos</span></div>
+            <div class="outbound-field"><span class="outbound-field-key">Período</span><span class="outbound-field-val">Julho 2026</span></div>
+            <div class="outbound-field"><span class="outbound-field-key">Turno</span><span class="outbound-field-val">Integral</span></div>
+            <div class="outbound-field"><span class="outbound-field-key">Irmãos</span><span class="outbound-field-val">Não</span></div>
+            <button class="outbound-fire" id="fire-colonia" onclick="fireOutbound('colonia')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Iniciar atendimento ativo
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <button class="reset-btn" onclick="resetChat()">↺ Reiniciar conversa</button>
@@ -147,7 +237,10 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
       <div class="agent-avatar">🌲</div>
       <div>
         <div class="agent-name">Agente Pinetree</div>
-        <div class="agent-status">online</div>
+        <div class="agent-status" id="topbar-status">online</div>
+      </div>
+      <div class="topbar-badge">
+        <span class="mode-badge receptivo" id="topbar-badge">Contato Receptivo</span>
       </div>
     </div>
 
@@ -179,9 +272,121 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 <script>
 const WEBHOOK_URL = 'https://agente.valorgarantido.com/chat';
 let SESSION_ID = 'session_' + Math.random().toString(36).slice(2, 10);
-
 let messageCount = 0;
+let currentMode = 'receptivo';
 
+// ── MODE TOGGLE ──────────────────────────────────────────────
+function setMode(mode) {
+  currentMode = mode;
+
+  document.getElementById('btn-receptivo').classList.toggle('active', mode === 'receptivo');
+  document.getElementById('btn-ativo').classList.toggle('active', mode === 'ativo');
+  document.getElementById('panel-receptivo').style.display = mode === 'receptivo' ? '' : 'none';
+  document.getElementById('panel-ativo').style.display = mode === 'ativo' ? '' : 'none';
+
+  const badge = document.getElementById('topbar-badge');
+  if (mode === 'receptivo') {
+    badge.textContent = 'Contato Receptivo';
+    badge.className = 'mode-badge receptivo';
+  } else {
+    badge.textContent = 'Contato Ativo';
+    badge.className = 'mode-badge ativo';
+  }
+
+  resetChat();
+}
+
+// ── OUTBOUND PAYLOADS ────────────────────────────────────────
+const OUTBOUND_PAYLOADS = {
+  niver: {
+    message: 'FORM_LEAD_NIVER',
+    sessionId: null, // preenchido em runtime
+    formDataNiver: {
+      nomeResponsavel: 'Juliana Momo',
+      telefone: '(61) 99626-1999',
+      email: 'julianamomo@gmail.com',
+      nomeCrianca: 'Victoria',
+      idadeAniversariante: '11 anos',
+      escola: 'Maple Bear',
+      dataFesta: '2026-05-02',
+      quantidadeCriancas: '8',
+      quantidadeAdultos: '2',
+      tema: '',
+      opcaoFesta: 'Sunset - 15h às 19h'
+    }
+  },
+  colonia: {
+    message: 'FORM_LEAD_COLONIA',
+    sessionId: null,
+    formDataColonia: {
+      nomeResponsavel: 'Nome do Responsável',
+      telefone: '(61) 99999-9999',
+      email: 'email@email.com',
+      nomeCrianca: 'Nome da Criança',
+      idadeCrianca: '8 anos',
+      escola: 'Escola X',
+      periodoDesejado: 'julho 2026',
+      quantidadeCriancas: '1',
+      turno: 'integral',
+      temIrmaos: 'não'
+    }
+  }
+};
+
+async function fireOutbound(type) {
+  const btnId = type === 'niver' ? 'fire-niver' : 'fire-colonia';
+  const btn = document.getElementById(btnId);
+  btn.disabled = true;
+
+  resetChat(false); // limpa sem recriar empty state padrão
+  SESSION_ID = 'session_' + Math.random().toString(36).slice(2, 10);
+
+  const payload = JSON.parse(JSON.stringify(OUTBOUND_PAYLOADS[type]));
+  payload.sessionId = SESSION_ID;
+
+  // Mostra nota de sistema no chat (visível apenas neste ambiente de teste)
+  hideEmpty();
+  const label = type === 'niver'
+    ? '📋 Simulação: formulário de aniversário recebido. Na experiência real, o cliente recebe a primeira mensagem diretamente, sem ver esta etapa.'
+    : '📋 Simulação: formulário de colônia recebido. Na experiência real, o cliente recebe a primeira mensagem diretamente, sem ver esta etapa.';
+  addSystemNote(label);
+
+  showTyping();
+
+  try {
+    const res = await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    removeTyping();
+
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const data = await res.json();
+    const item = Array.isArray(data) ? data[0] : data;
+    let reply = '';
+    if (typeof item === 'string')  reply = item;
+    else if (item.output)          reply = item.output;
+    else if (item.message)         reply = item.message;
+    else if (item.response)        reply = item.response;
+    else if (item.text)            reply = item.text;
+    else                           reply = JSON.stringify(item);
+
+    addBubble(reply, 'bot', now());
+
+  } catch (err) {
+    removeTyping();
+    addBubble('⚠️ Não consegui me conectar ao agente. Verifique o webhook e tente novamente.', 'bot', now());
+    console.error(err);
+  }
+
+  btn.disabled = false;
+  document.getElementById('msg-input').focus();
+}
+
+// ── UTILS ────────────────────────────────────────────────────
 function now() {
   return new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
 }
@@ -210,11 +415,22 @@ function hideEmpty() {
   if (e) e.remove();
 }
 
+function addSystemNote(text) {
+  const messages = document.getElementById('messages');
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap bot';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble system';
+  bubble.textContent = text;
+  wrap.appendChild(bubble);
+  messages.appendChild(wrap);
+  scrollBottom();
+}
+
 // Divide resposta do bot em partes: imagens e frases separadas
 function splitBubbles(text) {
   const parts = [];
 
-  // Passo 1: separa imagens (markdown ![alt](url) ou URL pura) do texto
   const tokenRe = /!\[([^\]]*)\]\((https?:\/\/[^)]+)\)|https?:\/\/\S+/g;
   let last = 0, m;
   while ((m = tokenRe.exec(text)) !== null) {
@@ -224,14 +440,9 @@ function splitBubbles(text) {
   }
   if (last < text.length) parts.push({ type: 'text', val: text.slice(last) });
 
-  // Passo 2: quebra blocos de texto em frases
-  // Regra: quebra após . ! ? seguido de espaço+letra maiúscula ou emoji (nova frase)
-  // NÃO quebra em : ou no meio de frases
   const expanded = [];
   for (const part of parts) {
     if (part.type !== 'text') { expanded.push(part); continue; }
-
-    // Split: após [.!?] seguido de espaço e letra maiúscula/emoji (início real de nova frase)
     const frases = part.val.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÎÔÛÀÃÕÇ\p{Emoji_Presentation}\p{Extended_Pictographic}])/u);
     for (const f of frases) {
       const t = f.trim();
@@ -239,7 +450,6 @@ function splitBubbles(text) {
     }
   }
 
-  // Passo 3: gruda emojis/fragmentos curtos sozinhos na bolha anterior
   const merged = [];
   for (const part of expanded) {
     if (
@@ -319,7 +529,6 @@ function escapeHtml(str) {
 }
 
 function formatMsg(str) {
-  // Extrai imagens markdown antes de escapar o HTML
   const parts = [];
   const imgRegex = /!\[([^\]]*)\]\((https?:\/\/[^)]+)\)/g;
   let last = 0, match;
@@ -377,8 +586,6 @@ async function sendMessage() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const data = await res.json();
-
-    // Normaliza: aceita array ou objeto, extrai o texto
     const item = Array.isArray(data) ? data[0] : data;
     let reply = '';
     if (typeof item === 'string')  reply = item;
@@ -400,21 +607,36 @@ async function sendMessage() {
   document.getElementById('msg-input').focus();
 }
 
-function resetChat() {
+function resetChat(restoreEmpty = true) {
   const messages = document.getElementById('messages');
-  messages.innerHTML = `
-    <div class="empty-state" id="empty-state">
-      <div class="empty-icon">🌲</div>
-      <div class="empty-title">Olá! Tudo pronto.</div>
-      <div class="empty-desc">Inicie uma conversa para testar o agente de atendimento da Pine Tree Farm.</div>
-      <div class="quick-btns">
-        <button class="quick-btn" onclick="sendQuick('oi')">👋 Dizer oi</button>
-        <button class="quick-btn" onclick="sendQuick('quero informações sobre aniversário')">🎉 Perguntar sobre aniversário</button>
-        <button class="quick-btn" onclick="sendQuick('quero saber sobre colônia de férias')">🏕️ Perguntar sobre colônia</button>
-      </div>
-    </div>`;
   messageCount = 0;
   SESSION_ID = 'session_' + Math.random().toString(36).slice(2, 10);
+
+  if (!restoreEmpty) {
+    messages.innerHTML = '';
+    return;
+  }
+
+  if (currentMode === 'receptivo') {
+    messages.innerHTML = `
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">🌲</div>
+        <div class="empty-title">Olá! Tudo pronto.</div>
+        <div class="empty-desc">Inicie uma conversa para testar o agente de atendimento da Pine Tree Farm.</div>
+        <div class="quick-btns">
+          <button class="quick-btn" onclick="sendQuick('oi')">👋 Dizer oi</button>
+          <button class="quick-btn" onclick="sendQuick('quero informações sobre aniversário')">🎉 Perguntar sobre aniversário</button>
+          <button class="quick-btn" onclick="sendQuick('quero saber sobre colônia de férias')">🏕️ Perguntar sobre colônia</button>
+        </div>
+      </div>`;
+  } else {
+    messages.innerHTML = `
+      <div class="empty-state-ativo" id="empty-state">
+        <div class="empty-icon">📤</div>
+        <div class="empty-title">Contato Ativo</div>
+        <div class="empty-desc">Selecione um lead na barra lateral para simular um formulário e iniciar o atendimento ativo.</div>
+      </div>`;
+  }
 }
 </script>
 </body>
