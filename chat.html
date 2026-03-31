@@ -68,6 +68,18 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 .outbound-fire:hover{background:var(--forest);}
 .outbound-fire:disabled{background:#9ca3af;cursor:default;}
 
+/* FORM BUILDER */
+.template-tabs{display:flex;gap:4px;margin-bottom:12px;}
+.template-tab{flex:1;padding:7px 4px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;font-size:11px;font-family:'Outfit',sans-serif;font-weight:600;color:var(--stone);cursor:pointer;text-align:center;transition:all .15s;}
+.template-tab.active{background:var(--dew);border-color:var(--mist);color:var(--forest);}
+.form-panel{display:none;}
+.form-panel.active{display:block;}
+.form-field{margin-bottom:8px;}
+.form-field label{display:block;font-size:10px;font-weight:700;color:var(--stone);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;font-family:'DM Mono',monospace;}
+.form-field input,.form-field select{width:100%;padding:6px 9px;border:1px solid #e5e7eb;border-radius:7px;font-size:12px;font-family:'Outfit',sans-serif;color:var(--ink);background:#fff;outline:none;transition:border-color .15s;}
+.form-field input:focus,.form-field select:focus{border-color:var(--sage);}
+.form-field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:26px;}
+
 /* CHAT AREA */
 .chat-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;}
 .chat-topbar{padding:12px 20px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:10px;flex-shrink:0;}
@@ -182,50 +194,72 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
       </div>
     </div>
 
-    <!-- ATIVO: outbound cards -->
+    <!-- ATIVO: formulário editável -->
     <div id="panel-ativo" style="display:none;">
       <div class="outbound-panel">
-        <p class="outbound-title">Simule um lead que chegou via formulário. O agente receberá os dados e iniciará a qualificação ativa.</p>
+        <p class="outbound-title">Preencha os dados do formulário e dispare o atendimento ativo. O agente receberá as respostas e iniciará a qualificação.</p>
 
-        <!-- Card Aniversário -->
-        <div class="outbound-card">
-          <div class="outbound-card-head">
-            <div class="outbound-card-title">🎉 Lead de Aniversário</div>
-            <div class="outbound-card-desc">Responsável preencheu formulário de festa</div>
-          </div>
-          <div class="outbound-card-body">
-            <div class="outbound-field"><span class="outbound-field-key">Responsável</span><span class="outbound-field-val">Juliana Momo</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Criança</span><span class="outbound-field-val">Victoria, 11 anos</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Escola</span><span class="outbound-field-val">Maple Bear</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Data</span><span class="outbound-field-val">02/05/2026</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Opção</span><span class="outbound-field-val">Sunset 15h–19h</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Crianças / Adultos</span><span class="outbound-field-val">8 / 2</span></div>
-            <button class="outbound-fire" id="fire-niver" onclick="fireOutbound('niver')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              Iniciar atendimento ativo
-            </button>
-          </div>
+        <!-- Tabs de template -->
+        <div class="template-tabs">
+          <button class="template-tab active" id="tab-niver" onclick="switchTemplate('niver')">🎉 Aniversário</button>
+          <button class="template-tab" id="tab-colonia" onclick="switchTemplate('colonia')">🏕️ Colônia</button>
         </div>
 
-        <!-- Card Colônia -->
-        <div class="outbound-card">
-          <div class="outbound-card-head">
-            <div class="outbound-card-title">🏕️ Lead de Colônia</div>
-            <div class="outbound-card-desc">Responsável preencheu formulário de colônia</div>
+        <!-- Formulário Aniversário -->
+        <div class="form-panel active" id="form-niver">
+          <div class="form-field"><label>Responsável</label><input id="niver-nomeResponsavel" value="Juliana Momo"></div>
+          <div class="form-field"><label>Telefone</label><input id="niver-telefone" value="(61) 99626-1999"></div>
+          <div class="form-field"><label>E-mail</label><input id="niver-email" value="julianamomo@gmail.com"></div>
+          <div class="form-field"><label>Nome da criança</label><input id="niver-nomeCrianca" value="Victoria"></div>
+          <div class="form-field"><label>Idade do aniversariante</label><input id="niver-idadeAniversariante" value="11 anos"></div>
+          <div class="form-field"><label>Escola</label><input id="niver-escola" value="Maple Bear"></div>
+          <div class="form-field"><label>Data da festa</label><input id="niver-dataFesta" value="2026-05-02" type="date"></div>
+          <div class="form-field"><label>Nº de crianças</label><input id="niver-quantidadeCriancas" value="8" type="number" min="1"></div>
+          <div class="form-field"><label>Nº de adultos</label><input id="niver-quantidadeAdultos" value="2" type="number" min="0"></div>
+          <div class="form-field"><label>Tema (opcional)</label><input id="niver-tema" value="" placeholder="Ex: Dinossauros, Princesa..."></div>
+          <div class="form-field"><label>Opção de festa</label>
+            <select id="niver-opcaoFesta">
+              <option value="Sunrise - 8h às 12h">Sunrise · 8h–12h</option>
+              <option value="Midday - 12h às 16h">Midday · 12h–16h</option>
+              <option value="Sunset - 15h às 19h" selected>Sunset · 15h–19h</option>
+              <option value="Dia inteiro - 8h às 19h">Dia inteiro · 8h–19h</option>
+            </select>
           </div>
-          <div class="outbound-card-body">
-            <div class="outbound-field"><span class="outbound-field-key">Responsável</span><span class="outbound-field-val">Fernanda Castelo</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Criança</span><span class="outbound-field-val">Theo, 8 anos</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Escola</span><span class="outbound-field-val">Colégio Marista</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Período</span><span class="outbound-field-val">Julho 2026</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Turno</span><span class="outbound-field-val">Integral</span></div>
-            <div class="outbound-field"><span class="outbound-field-key">Irmãos</span><span class="outbound-field-val">Não</span></div>
-            <button class="outbound-fire" id="fire-colonia" onclick="fireOutbound('colonia')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              Iniciar atendimento ativo
-            </button>
-          </div>
+          <button class="outbound-fire" id="fire-niver" onclick="fireOutbound('niver')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Iniciar atendimento ativo
+          </button>
         </div>
+
+        <!-- Formulário Colônia -->
+        <div class="form-panel" id="form-colonia">
+          <div class="form-field"><label>Responsável</label><input id="colonia-nomeResponsavel" value="Fernanda Castelo"></div>
+          <div class="form-field"><label>Telefone</label><input id="colonia-telefone" value="(61) 98801-4422"></div>
+          <div class="form-field"><label>E-mail</label><input id="colonia-email" value="fernanda.castelo@gmail.com"></div>
+          <div class="form-field"><label>Nome da criança</label><input id="colonia-nomeCrianca" value="Theo"></div>
+          <div class="form-field"><label>Idade da criança</label><input id="colonia-idadeCrianca" value="8 anos"></div>
+          <div class="form-field"><label>Escola</label><input id="colonia-escola" value="Colégio Marista"></div>
+          <div class="form-field"><label>Período desejado</label><input id="colonia-periodoDesejado" value="julho 2026" placeholder="Ex: Janeiro 2027, Julho 2026..."></div>
+          <div class="form-field"><label>Nº de crianças</label><input id="colonia-quantidadeCriancas" value="1" type="number" min="1"></div>
+          <div class="form-field"><label>Turno</label>
+            <select id="colonia-turno">
+              <option value="manhã">Manhã</option>
+              <option value="tarde">Tarde</option>
+              <option value="integral" selected>Integral</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Tem irmãos?</label>
+            <select id="colonia-temIrmaos">
+              <option value="não" selected>Não</option>
+              <option value="sim">Sim</option>
+            </select>
+          </div>
+          <button class="outbound-fire" id="fire-colonia" onclick="fireOutbound('colonia')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Iniciar atendimento ativo
+          </button>
+        </div>
+
       </div>
     </div>
 
@@ -297,42 +331,54 @@ function setMode(mode) {
   resetChat();
 }
 
-// ── OUTBOUND PAYLOADS ────────────────────────────────────────
-const OUTBOUND_PAYLOADS = {
-  niver: {
-    message: 'FORM_LEAD_NIVER',
-    sessionId: null, // preenchido em runtime
-    formDataNiver: {
-      nomeResponsavel: 'Juliana Momo',
-      telefone: '(61) 99626-1999',
-      email: 'julianamomo@gmail.com',
-      nomeCrianca: 'Victoria',
-      idadeAniversariante: '11 anos',
-      escola: 'Maple Bear',
-      dataFesta: '2026-05-02',
-      quantidadeCriancas: '8',
-      quantidadeAdultos: '2',
-      tema: '',
-      opcaoFesta: 'Sunset - 15h às 19h'
-    }
-  },
-  colonia: {
-    message: 'FORM_LEAD_COLONIA',
-    sessionId: null,
-    formDataColonia: {
-      nomeResponsavel: 'Fernanda Castelo',
-      telefone: '(61) 98801-4422',
-      email: 'fernanda.castelo@gmail.com',
-      nomeCrianca: 'Theo',
-      idadeCrianca: '8 anos',
-      escola: 'Colégio Marista',
-      periodoDesejado: 'julho 2026',
-      quantidadeCriancas: '1',
-      turno: 'integral',
-      temIrmaos: 'não'
-    }
+// ── TEMPLATE SWITCH ──────────────────────────────────────────
+function switchTemplate(type) {
+  document.getElementById('tab-niver').classList.toggle('active', type === 'niver');
+  document.getElementById('tab-colonia').classList.toggle('active', type === 'colonia');
+  document.getElementById('form-niver').classList.toggle('active', type === 'niver');
+  document.getElementById('form-colonia').classList.toggle('active', type === 'colonia');
+}
+
+// ── OUTBOUND BUILDER ─────────────────────────────────────────
+function buildPayload(type) {
+  const v = id => document.getElementById(id)?.value?.trim() ?? '';
+  if (type === 'niver') {
+    return {
+      message: 'FORM_LEAD_NIVER',
+      sessionId: SESSION_ID,
+      formDataNiver: {
+        nomeResponsavel: v('niver-nomeResponsavel'),
+        telefone: v('niver-telefone'),
+        email: v('niver-email'),
+        nomeCrianca: v('niver-nomeCrianca'),
+        idadeAniversariante: v('niver-idadeAniversariante'),
+        escola: v('niver-escola'),
+        dataFesta: v('niver-dataFesta'),
+        quantidadeCriancas: v('niver-quantidadeCriancas'),
+        quantidadeAdultos: v('niver-quantidadeAdultos'),
+        tema: v('niver-tema'),
+        opcaoFesta: v('niver-opcaoFesta')
+      }
+    };
+  } else {
+    return {
+      message: 'FORM_LEAD_COLONIA',
+      sessionId: SESSION_ID,
+      formDataColonia: {
+        nomeResponsavel: v('colonia-nomeResponsavel'),
+        telefone: v('colonia-telefone'),
+        email: v('colonia-email'),
+        nomeCrianca: v('colonia-nomeCrianca'),
+        idadeCrianca: v('colonia-idadeCrianca'),
+        escola: v('colonia-escola'),
+        periodoDesejado: v('colonia-periodoDesejado'),
+        quantidadeCriancas: v('colonia-quantidadeCriancas'),
+        turno: v('colonia-turno'),
+        temIrmaos: v('colonia-temIrmaos')
+      }
+    };
   }
-};
+}
 
 async function fireOutbound(type) {
   const btnId = type === 'niver' ? 'fire-niver' : 'fire-colonia';
@@ -342,8 +388,7 @@ async function fireOutbound(type) {
   resetChat(false); // limpa sem recriar empty state padrão
   SESSION_ID = 'session_' + Math.random().toString(36).slice(2, 10);
 
-  const payload = JSON.parse(JSON.stringify(OUTBOUND_PAYLOADS[type]));
-  payload.sessionId = SESSION_ID;
+  const payload = buildPayload(type);
 
   // Mostra nota de sistema no chat (visível apenas neste ambiente de teste)
   hideEmpty();
