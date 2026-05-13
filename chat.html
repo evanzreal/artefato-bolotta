@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Testar Agente — Pine Tree Farm</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Testar Agente — Bolotta Pet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --forest:#1a3d2b;--pine:#2D6A4F;--sage:#52B788;--moss:#74C69D;
@@ -12,15 +12,15 @@
   --parchment:#F7F4EF;--ink:#1C1F1A;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink);height:100dvh;display:flex;flex-direction:column;}
+body{font-family:'DM Sans',sans-serif;background:var(--parchment);color:var(--ink);height:100dvh;display:flex;flex-direction:column;}
 
 /* NAV */
 .nav{background:var(--forest);border-bottom:2px solid var(--sage);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
 .nav-logo{display:flex;align-items:center;gap:10px;}
 .nav-circle{width:32px;height:32px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;}
-.nav-title{font-family:'DM Serif Display',serif;font-size:15px;color:#fff;line-height:1.2;}
+.nav-title{font-family:'Playfair Display',serif;font-size:15px;color:#fff;line-height:1.2;}
 .nav-sub{font-size:9px;color:var(--moss);letter-spacing:.1em;text-transform:uppercase;}
-.back-btn{display:flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(82,183,136,.12);border:1px solid rgba(82,183,136,.3);border-radius:8px;color:var(--sage);font-size:12px;font-family:'Outfit',sans-serif;text-decoration:none;transition:background .2s;}
+.back-btn{display:flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(82,183,136,.12);border:1px solid rgba(82,183,136,.3);border-radius:8px;color:var(--sage);font-size:12px;font-family:'DM Sans',sans-serif;text-decoration:none;transition:background .2s;}
 .back-btn:hover{background:rgba(82,183,136,.22);}
 
 /* LAYOUT */
@@ -29,56 +29,17 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 /* SIDEBAR */
 .sidebar{width:260px;background:#fff;border-right:1px solid #e5e7eb;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
 .sidebar-head{padding:20px 18px 14px;border-bottom:1px solid #f0f0f0;}
-.sidebar-head h2{font-family:'DM Serif Display',serif;font-size:16px;color:var(--forest);margin-bottom:4px;}
+.sidebar-head h2{font-family:'Playfair Display',serif;font-size:16px;color:var(--forest);font-weight:700;margin-bottom:4px;}
 .sidebar-head p{font-size:11px;color:var(--stone);line-height:1.5;}
 .sidebar-section{padding:14px 18px;}
 .sidebar-label{font-size:9px;font-weight:700;color:var(--stone);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;font-family:'DM Mono',monospace;}
 .phase-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;margin-bottom:2px;font-size:12px;color:var(--stone);}
 .phase-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
 .phase-item.active{background:var(--dew);color:var(--forest);font-weight:500;}
-.info-box{background:var(--dew);border-radius:10px;padding:12px 14px;margin-top:4px;}
-.info-row{font-size:11px;color:var(--stone);line-height:1.8;}
-.info-row strong{color:var(--forest);}
 .status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage);margin-right:5px;animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.reset-btn{margin:8px 18px 18px;padding:9px;background:var(--dew);border:1px solid var(--mist);border-radius:8px;color:var(--pine);font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer;transition:background .2s;font-weight:500;}
+.reset-btn{margin:8px 18px 18px;padding:9px;background:var(--dew);border:1px solid var(--mist);border-radius:8px;color:var(--pine);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .2s;font-weight:500;}
 .reset-btn:hover{background:var(--mist);}
-
-/* MODE TOGGLE */
-.mode-toggle{display:flex;margin:0 18px 14px;gap:4px;background:#f3f4f6;border-radius:10px;padding:3px;}
-.mode-btn{flex:1;padding:7px 6px;border:none;border-radius:8px;font-size:11px;font-family:'Outfit',sans-serif;font-weight:600;cursor:pointer;transition:all .18s;color:var(--stone);background:transparent;letter-spacing:.01em;}
-.mode-btn.active{background:#fff;color:var(--forest);box-shadow:0 1px 4px rgba(0,0,0,.1);}
-.mode-badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-left:5px;vertical-align:middle;}
-.mode-badge.receptivo{background:#dbeafe;color:#1e40af;}
-.mode-badge.ativo{background:#fef3c7;color:#92400e;}
-
-/* OUTBOUND PANEL */
-.outbound-panel{padding:0 18px 14px;}
-.outbound-title{font-size:11px;color:var(--stone);line-height:1.5;margin-bottom:10px;}
-.outbound-card{border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;margin-bottom:8px;}
-.outbound-card-head{padding:10px 12px 8px;background:#f9fafb;border-bottom:1px solid #f0f0f0;}
-.outbound-card-title{font-size:12px;font-weight:700;color:var(--forest);margin-bottom:2px;}
-.outbound-card-desc{font-size:10px;color:var(--stone);line-height:1.4;}
-.outbound-card-body{padding:8px 12px 10px;}
-.outbound-field{display:flex;justify-content:space-between;font-size:10px;padding:2px 0;border-bottom:1px dashed #f0f0f0;}
-.outbound-field:last-child{border-bottom:none;}
-.outbound-field-key{color:var(--stone);}
-.outbound-field-val{color:var(--ink);font-weight:500;text-align:right;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.outbound-fire{width:100%;margin-top:8px;padding:8px;background:var(--pine);border:none;border-radius:8px;color:#fff;font-size:12px;font-family:'Outfit',sans-serif;font-weight:600;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
-.outbound-fire:hover{background:var(--forest);}
-.outbound-fire:disabled{background:#9ca3af;cursor:default;}
-
-/* FORM BUILDER */
-.template-tabs{display:flex;gap:4px;margin-bottom:12px;}
-.template-tab{flex:1;padding:7px 4px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;font-size:11px;font-family:'Outfit',sans-serif;font-weight:600;color:var(--stone);cursor:pointer;text-align:center;transition:all .15s;}
-.template-tab.active{background:var(--dew);border-color:var(--mist);color:var(--forest);}
-.form-panel{display:none;}
-.form-panel.active{display:block;}
-.form-field{margin-bottom:8px;}
-.form-field label{display:block;font-size:10px;font-weight:700;color:var(--stone);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;font-family:'DM Mono',monospace;}
-.form-field input,.form-field select{width:100%;padding:6px 9px;border:1px solid #e5e7eb;border-radius:7px;font-size:12px;font-family:'Outfit',sans-serif;color:var(--ink);background:#fff;outline:none;transition:border-color .15s;}
-.form-field input:focus,.form-field select:focus{border-color:var(--sage);}
-.form-field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:26px;}
 
 /* CHAT AREA */
 .chat-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;}
@@ -87,7 +48,6 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 .agent-name{font-size:14px;font-weight:600;color:var(--forest);}
 .agent-status{font-size:11px;color:var(--sage);display:flex;align-items:center;gap:4px;}
 .agent-status::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sage);}
-.topbar-badge{margin-left:auto;}
 
 /* MESSAGES */
 .messages{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:8px;background:#ECE5DD;}
@@ -100,7 +60,6 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 .bubble{max-width:72%;padding:9px 13px;border-radius:8px;font-size:13.5px;line-height:1.55;position:relative;word-break:break-word;}
 .bubble.bot{background:#fff;color:#111;border-radius:0 8px 8px 8px;box-shadow:0 1px 2px rgba(0,0,0,.1);}
 .bubble.user{background:#DCF8C6;color:#111;border-radius:8px 0 8px 8px;box-shadow:0 1px 2px rgba(0,0,0,.1);}
-.bubble.system{background:#fff8e1;color:#6b4c00;border-radius:8px;border:1px solid #ffe082;max-width:85%;font-size:12px;font-style:italic;}
 .bubble-sender{font-size:10px;font-weight:700;color:var(--pine);margin-bottom:3px;}
 .bubble-time{font-size:10px;color:#999;text-align:right;margin-top:3px;}
 .bubble-time .ticks{color:#34B7F1;}
@@ -112,13 +71,10 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 .typing span:nth-child(3){animation-delay:.4s;}
 @keyframes dot{0%,60%,100%{opacity:.4;transform:scale(1)}30%{opacity:1;transform:scale(1.2)}}
 
-.phase-divider{display:flex;justify-content:center;margin:6px 0;}
-.phase-pill{padding:3px 12px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 1px 4px rgba(0,0,0,.1);}
-
 /* INPUT */
 .input-area{background:#F0F0F0;border-top:1px solid #ddd;padding:10px 12px;display:flex;align-items:flex-end;gap:8px;flex-shrink:0;}
 .input-wrap{flex:1;background:#fff;border-radius:22px;padding:9px 16px;display:flex;align-items:center;gap:8px;min-height:42px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
-#msg-input{flex:1;border:none;outline:none;font-size:14px;font-family:'Outfit',sans-serif;color:var(--ink);background:transparent;resize:none;max-height:100px;line-height:1.4;}
+#msg-input{flex:1;border:none;outline:none;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--ink);background:transparent;resize:none;max-height:100px;line-height:1.4;}
 #msg-input::placeholder{color:#aaa;}
 .send-btn{width:40px;height:40px;background:var(--pine);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;flex-shrink:0;}
 .send-btn:hover{background:var(--forest);}
@@ -128,17 +84,11 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 /* EMPTY STATE */
 .empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--stone);padding:32px;}
 .empty-icon{width:64px;height:64px;background:var(--dew);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;}
-.empty-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--forest);}
+.empty-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--forest);}
 .empty-desc{font-size:13px;text-align:center;line-height:1.6;max-width:280px;}
 .quick-btns{display:flex;flex-direction:column;gap:8px;margin-top:4px;width:100%;max-width:300px;}
-.quick-btn{padding:9px 16px;background:#fff;border:1px solid #e5e7eb;border-radius:20px;font-size:12px;color:var(--forest);cursor:pointer;transition:all .15s;text-align:center;font-family:'Outfit',sans-serif;}
+.quick-btn{padding:9px 16px;background:#fff;border:1px solid #e5e7eb;border-radius:20px;font-size:12px;color:var(--forest);cursor:pointer;transition:all .15s;text-align:center;font-family:'DM Sans',sans-serif;}
 .quick-btn:hover{background:var(--dew);border-color:var(--mist);}
-
-/* EMPTY STATE — ATIVO */
-.empty-state-ativo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--stone);padding:32px;text-align:center;}
-.empty-state-ativo .empty-icon{width:64px;height:64px;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;}
-.empty-state-ativo .empty-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--forest);}
-.empty-state-ativo .empty-desc{font-size:13px;line-height:1.6;max-width:280px;color:var(--stone);}
 
 /* MOBILE */
 @media(max-width:768px){
@@ -154,9 +104,9 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 
 <nav class="nav">
   <div class="nav-logo">
-    <div class="nav-circle">🌲</div>
+    <div class="nav-circle">🐾</div>
     <div>
-      <div class="nav-title">Pine Tree Farm</div>
+      <div class="nav-title">Bolotta Pet</div>
       <div class="nav-sub">Teste do Agente</div>
     </div>
   </div>
@@ -168,99 +118,18 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-head">
-      <h2>Agente Pinetree</h2>
+      <h2>Agente Bolotta</h2>
       <p><span class="status-dot"></span>Online · Pronto para atendimento</p>
     </div>
 
-    <!-- MODE TOGGLE -->
-    <div style="padding:14px 18px 4px;">
-      <div class="sidebar-label">Modo de Teste</div>
-      <div class="mode-toggle">
-        <button class="mode-btn active" id="btn-receptivo" onclick="setMode('receptivo')">📥 Receptivo</button>
-        <button class="mode-btn" id="btn-ativo" onclick="setMode('ativo')">📤 Ativo</button>
-      </div>
-    </div>
-
-    <!-- RECEPTIVO: fases do atendimento -->
-    <div id="panel-receptivo">
-      <div class="sidebar-section">
-        <div class="sidebar-label">Fases do Atendimento</div>
-        <div class="phase-item" id="phase-1"><div class="phase-dot" style="background:#52B788"></div>1 · Boas-vindas</div>
-        <div class="phase-item" id="phase-2"><div class="phase-dot" style="background:#74C69D"></div>2 · Captura de E-mail</div>
-        <div class="phase-item" id="phase-3"><div class="phase-dot" style="background:#D4A853"></div>3 · Apresentar Produtos</div>
-        <div class="phase-item" id="phase-4"><div class="phase-dot" style="background:#C9705A"></div>4 · Agente Especialista</div>
-        <div class="phase-item" id="phase-5"><div class="phase-dot" style="background:#2D6A4F"></div>5 · Qualificação</div>
-        <div class="phase-item" id="phase-6"><div class="phase-dot" style="background:#1a3d2b"></div>6 · Encerramento</div>
-      </div>
-    </div>
-
-    <!-- ATIVO: formulário editável -->
-    <div id="panel-ativo" style="display:none;">
-      <div class="outbound-panel">
-        <p class="outbound-title">Preencha os dados do formulário e dispare o atendimento ativo. O agente receberá as respostas e iniciará a qualificação.</p>
-
-        <!-- Tabs de template -->
-        <div class="template-tabs">
-          <button class="template-tab active" id="tab-niver" onclick="switchTemplate('niver')">🎉 Aniversário</button>
-          <button class="template-tab" id="tab-colonia" onclick="switchTemplate('colonia')">🏕️ Colônia</button>
-        </div>
-
-        <!-- Formulário Aniversário -->
-        <div class="form-panel active" id="form-niver">
-          <div class="form-field"><label>Responsável</label><input id="niver-nomeResponsavel" value="Juliana Momo"></div>
-          <div class="form-field"><label>Telefone</label><input id="niver-telefone" value="(61) 99626-1999"></div>
-          <div class="form-field"><label>E-mail</label><input id="niver-email" value="julianamomo@gmail.com"></div>
-          <div class="form-field"><label>Nome da criança</label><input id="niver-nomeCrianca" value="Victoria"></div>
-          <div class="form-field"><label>Idade do aniversariante</label><input id="niver-idadeAniversariante" value="11 anos"></div>
-          <div class="form-field"><label>Escola</label><input id="niver-escola" value="Maple Bear"></div>
-          <div class="form-field"><label>Data da festa</label><input id="niver-dataFesta" value="2026-05-02" type="date"></div>
-          <div class="form-field"><label>Nº de crianças</label><input id="niver-quantidadeCriancas" value="8" type="number" min="1"></div>
-          <div class="form-field"><label>Nº de adultos</label><input id="niver-quantidadeAdultos" value="2" type="number" min="0"></div>
-          <div class="form-field"><label>Tema (opcional)</label><input id="niver-tema" value="" placeholder="Ex: Dinossauros, Princesa..."></div>
-          <div class="form-field"><label>Opção de festa</label>
-            <select id="niver-opcaoFesta">
-              <option value="Sunrise - 8h às 12h">Sunrise · 8h–12h</option>
-              <option value="Midday - 12h às 16h">Midday · 12h–16h</option>
-              <option value="Sunset - 15h às 19h" selected>Sunset · 15h–19h</option>
-              <option value="Dia inteiro - 8h às 19h">Dia inteiro · 8h–19h</option>
-            </select>
-          </div>
-          <button class="outbound-fire" id="fire-niver" onclick="fireOutbound('niver')">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Iniciar atendimento ativo
-          </button>
-        </div>
-
-        <!-- Formulário Colônia -->
-        <div class="form-panel" id="form-colonia">
-          <div class="form-field"><label>Responsável</label><input id="colonia-nomeResponsavel" value="Fernanda Castelo"></div>
-          <div class="form-field"><label>Telefone</label><input id="colonia-telefone" value="(61) 98801-4422"></div>
-          <div class="form-field"><label>E-mail</label><input id="colonia-email" value="fernanda.castelo@gmail.com"></div>
-          <div class="form-field"><label>Nome da criança</label><input id="colonia-nomeCrianca" value="Theo"></div>
-          <div class="form-field"><label>Idade da criança</label><input id="colonia-idadeCrianca" value="8 anos"></div>
-          <div class="form-field"><label>Escola</label><input id="colonia-escola" value="Colégio Marista"></div>
-          <div class="form-field"><label>Período desejado</label><input id="colonia-periodoDesejado" value="julho 2026" placeholder="Ex: Janeiro 2027, Julho 2026..."></div>
-          <div class="form-field"><label>Nº de crianças</label><input id="colonia-quantidadeCriancas" value="1" type="number" min="1"></div>
-          <div class="form-field"><label>Turno</label>
-            <select id="colonia-turno">
-              <option value="manhã">Manhã</option>
-              <option value="tarde">Tarde</option>
-              <option value="integral" selected>Integral</option>
-            </select>
-          </div>
-          <div class="form-field"><label>Tem irmãos?</label>
-            <select id="colonia-temIrmaos">
-              <option value="não" selected>Não</option>
-              <option value="sim">Sim</option>
-            </select>
-          </div>
-          <button class="outbound-fire" id="fire-colonia" onclick="fireOutbound('colonia')">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Iniciar atendimento ativo
-          </button>
-        </div>
-
-      </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Fases do Atendimento</div>
+      <div class="phase-item" id="phase-1"><div class="phase-dot" style="background:#52B788"></div>1 · Boas-vindas</div>
+      <div class="phase-item" id="phase-2"><div class="phase-dot" style="background:#74C69D"></div>2 · Identificar pet</div>
+      <div class="phase-item" id="phase-3"><div class="phase-dot" style="background:#D4A853"></div>3 · Escolher serviço</div>
+      <div class="phase-item" id="phase-4"><div class="phase-dot" style="background:#C9705A"></div>4 · Agendamento</div>
+      <div class="phase-item" id="phase-5"><div class="phase-dot" style="background:#2D6A4F"></div>5 · Confirmar</div>
+      <div class="phase-item" id="phase-6"><div class="phase-dot" style="background:#1a3d2b"></div>6 · Encerramento</div>
     </div>
 
     <button class="reset-btn" onclick="resetChat()">↺ Reiniciar conversa</button>
@@ -269,25 +138,22 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
   <!-- CHAT -->
   <div class="chat-wrap">
     <div class="chat-topbar">
-      <div class="agent-avatar">🌲</div>
+      <div class="agent-avatar">🐾</div>
       <div>
-        <div class="agent-name">Agente Pinetree</div>
+        <div class="agent-name">Bolotta Pet</div>
         <div class="agent-status" id="topbar-status">online</div>
-      </div>
-      <div class="topbar-badge">
-        <span class="mode-badge receptivo" id="topbar-badge">Contato Receptivo</span>
       </div>
     </div>
 
     <div class="messages" id="messages">
       <div class="empty-state" id="empty-state">
-        <div class="empty-icon">🌲</div>
+        <div class="empty-icon">🐾</div>
         <div class="empty-title">Olá! Tudo pronto.</div>
-        <div class="empty-desc">Inicie uma conversa para testar o agente de atendimento da Pine Tree Farm.</div>
+        <div class="empty-desc">Inicie uma conversa para testar o agente de atendimento da Bolotta Pet.</div>
         <div class="quick-btns">
           <button class="quick-btn" onclick="sendQuick('oi')">👋 Dizer oi</button>
-          <button class="quick-btn" onclick="sendQuick('quero informações sobre aniversário')">🎉 Perguntar sobre aniversário</button>
-          <button class="quick-btn" onclick="sendQuick('quero saber sobre colônia de férias')">🏕️ Perguntar sobre colônia</button>
+          <button class="quick-btn" onclick="sendQuick('quero agendar um banho')">🛁 Agendar banho</button>
+          <button class="quick-btn" onclick="sendQuick('quais serviços vocês oferecem?')">📋 Ver serviços</button>
         </div>
       </div>
     </div>
@@ -305,134 +171,10 @@ body{font-family:'Outfit',sans-serif;background:var(--parchment);color:var(--ink
 </div>
 
 <script>
-const WEBHOOK_URL = 'https://agente.valorgarantido.com/chat';
+const WEBHOOK_URL = 'http://bolotta.valorgarantido.com/chat/message';
 let SESSION_ID = 'session_' + Math.random().toString(36).slice(2, 10);
 let messageCount = 0;
-let currentMode = 'receptivo';
 
-// ── MODE TOGGLE ──────────────────────────────────────────────
-function setMode(mode) {
-  currentMode = mode;
-
-  document.getElementById('btn-receptivo').classList.toggle('active', mode === 'receptivo');
-  document.getElementById('btn-ativo').classList.toggle('active', mode === 'ativo');
-  document.getElementById('panel-receptivo').style.display = mode === 'receptivo' ? '' : 'none';
-  document.getElementById('panel-ativo').style.display = mode === 'ativo' ? '' : 'none';
-
-  const badge = document.getElementById('topbar-badge');
-  if (mode === 'receptivo') {
-    badge.textContent = 'Contato Receptivo';
-    badge.className = 'mode-badge receptivo';
-  } else {
-    badge.textContent = 'Contato Ativo';
-    badge.className = 'mode-badge ativo';
-  }
-
-  resetChat();
-}
-
-// ── TEMPLATE SWITCH ──────────────────────────────────────────
-function switchTemplate(type) {
-  document.getElementById('tab-niver').classList.toggle('active', type === 'niver');
-  document.getElementById('tab-colonia').classList.toggle('active', type === 'colonia');
-  document.getElementById('form-niver').classList.toggle('active', type === 'niver');
-  document.getElementById('form-colonia').classList.toggle('active', type === 'colonia');
-}
-
-// ── OUTBOUND BUILDER ─────────────────────────────────────────
-function buildPayload(type) {
-  const v = id => document.getElementById(id)?.value?.trim() ?? '';
-  if (type === 'niver') {
-    return {
-      message: 'FORM_LEAD_NIVER',
-      sessionId: SESSION_ID,
-      formDataNiver: {
-        nomeResponsavel: v('niver-nomeResponsavel'),
-        telefone: v('niver-telefone'),
-        email: v('niver-email'),
-        nomeCrianca: v('niver-nomeCrianca'),
-        idadeAniversariante: v('niver-idadeAniversariante'),
-        escola: v('niver-escola'),
-        dataFesta: v('niver-dataFesta'),
-        quantidadeCriancas: v('niver-quantidadeCriancas'),
-        quantidadeAdultos: v('niver-quantidadeAdultos'),
-        tema: v('niver-tema'),
-        opcaoFesta: v('niver-opcaoFesta')
-      }
-    };
-  } else {
-    return {
-      message: 'FORM_LEAD_COLONIA',
-      sessionId: SESSION_ID,
-      formDataColonia: {
-        nomeResponsavel: v('colonia-nomeResponsavel'),
-        telefone: v('colonia-telefone'),
-        email: v('colonia-email'),
-        nomeCrianca: v('colonia-nomeCrianca'),
-        idadeCrianca: v('colonia-idadeCrianca'),
-        escola: v('colonia-escola'),
-        periodoDesejado: v('colonia-periodoDesejado'),
-        quantidadeCriancas: v('colonia-quantidadeCriancas'),
-        turno: v('colonia-turno'),
-        temIrmaos: v('colonia-temIrmaos')
-      }
-    };
-  }
-}
-
-async function fireOutbound(type) {
-  const btnId = type === 'niver' ? 'fire-niver' : 'fire-colonia';
-  const btn = document.getElementById(btnId);
-  btn.disabled = true;
-
-  resetChat(false); // limpa sem recriar empty state padrão
-  SESSION_ID = 'session_' + Math.random().toString(36).slice(2, 10);
-
-  const payload = buildPayload(type);
-
-  // Mostra nota de sistema no chat (visível apenas neste ambiente de teste)
-  hideEmpty();
-  const label = type === 'niver'
-    ? '📋 Simulação: formulário de aniversário recebido. Na experiência real, o cliente recebe a primeira mensagem diretamente, sem ver esta etapa.'
-    : '📋 Simulação: formulário de colônia recebido. Na experiência real, o cliente recebe a primeira mensagem diretamente, sem ver esta etapa.';
-  addSystemNote(label);
-
-  showTyping();
-
-  try {
-    const res = await fetch(WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-
-    removeTyping();
-
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-    const data = await res.json();
-    const item = Array.isArray(data) ? data[0] : data;
-    let reply = '';
-    if (typeof item === 'string')  reply = item;
-    else if (item.output)          reply = item.output;
-    else if (item.message)         reply = item.message;
-    else if (item.response)        reply = item.response;
-    else if (item.text)            reply = item.text;
-    else                           reply = JSON.stringify(item);
-
-    addBubble(reply, 'bot', now());
-
-  } catch (err) {
-    removeTyping();
-    addBubble('⚠️ Não consegui me conectar ao agente. Verifique o webhook e tente novamente.', 'bot', now());
-    console.error(err);
-  }
-
-  btn.disabled = false;
-  document.getElementById('msg-input').focus();
-}
-
-// ── UTILS ────────────────────────────────────────────────────
 function now() {
   return new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
 }
@@ -461,27 +203,45 @@ function hideEmpty() {
   if (e) e.remove();
 }
 
-function addSystemNote(text) {
-  const messages = document.getElementById('messages');
-  const wrap = document.createElement('div');
-  wrap.className = 'msg-wrap bot';
-  const bubble = document.createElement('div');
-  bubble.className = 'bubble system';
-  bubble.textContent = text;
-  wrap.appendChild(bubble);
-  messages.appendChild(wrap);
-  scrollBottom();
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
-// Divide resposta do bot em partes: imagens e frases separadas
+function waToHtml(str) {
+  const parts = [];
+  const imgRegex = /!\[([^\]]*)\]\((https?:\/\/[^)]+)\)/g;
+  let last = 0, match;
+  while ((match = imgRegex.exec(str)) !== null) {
+    if (match.index > last) parts.push({ type: 'text', val: str.slice(last, match.index) });
+    parts.push({ type: 'img', alt: match[1], src: match[2] });
+    last = match.index + match[0].length;
+  }
+  if (last < str.length) parts.push({ type: 'text', val: str.slice(last) });
+
+  return parts.map(p => {
+    if (p.type === 'img') {
+      return `<img src="${p.src}" alt="${escapeHtml(p.alt)}" style="max-width:100%;border-radius:8px;margin:4px 0;display:block;cursor:pointer;" onclick="window.open('${p.src}','_blank')">`;
+    }
+    let t = escapeHtml(p.val);
+    t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" style="color:var(--pine);text-decoration:underline;">$1</a>');
+    t = t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+    t = t.replace(/(?<!href=")(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" style="color:var(--pine);text-decoration:underline;">$1</a>');
+    t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    t = t.replace(/\*(.+?)\*/g,     '<strong>$1</strong>');
+    t = t.replace(/_(.+?)_/g,       '<em>$1</em>');
+    t = t.replace(/~(.+?)~/g,       '<s>$1</s>');
+    t = t.replace(/\n/g, '<br>');
+    return t;
+  }).join('');
+}
+
 function splitBubbles(text) {
   const parts = [];
-
-  const tokenRe = /!\[([^\]]*)\]\((https?:\/\/[^)]+)\)|https?:\/\/\S+/g;
+  const imgRe = /!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g;
   let last = 0, m;
-  while ((m = tokenRe.exec(text)) !== null) {
+  while ((m = imgRe.exec(text)) !== null) {
     if (m.index > last) parts.push({ type: 'text', val: text.slice(last, m.index) });
-    parts.push({ type: 'img', src: m[2] || m[0], alt: m[1] || '' });
+    parts.push({ type: 'img', src: m[2], alt: m[1] || '' });
     last = m.index + m[0].length;
   }
   if (last < text.length) parts.push({ type: 'text', val: text.slice(last) });
@@ -489,28 +249,12 @@ function splitBubbles(text) {
   const expanded = [];
   for (const part of parts) {
     if (part.type !== 'text') { expanded.push(part); continue; }
-    const frases = part.val.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÎÔÛÀÃÕÇ\p{Emoji_Presentation}\p{Extended_Pictographic}])/u);
-    for (const f of frases) {
-      const t = f.trim();
+    for (const p of part.val.split(/\n\n+/)) {
+      const t = p.trim();
       if (t) expanded.push({ type: 'text', val: t });
     }
   }
-
-  const merged = [];
-  for (const part of expanded) {
-    if (
-      part.type === 'text' &&
-      merged.length > 0 &&
-      merged[merged.length - 1].type === 'text' &&
-      /^[\p{Emoji_Presentation}\p{Extended_Pictographic}\s]{1,3}$/u.test(part.val)
-    ) {
-      merged[merged.length - 1].val += ' ' + part.val;
-    } else {
-      merged.push(part);
-    }
-  }
-
-  return merged.filter(p => p.type === 'img' || p.val.trim());
+  return expanded.filter(p => p.type === 'img' || p.val.trim());
 }
 
 function renderBubble(content, role, time, isFirst, isLast) {
@@ -525,11 +269,11 @@ function renderBubble(content, role, time, isFirst, isLast) {
   if (content.type === 'img') {
     inner = `<img src="${content.src}" alt="${escapeHtml(content.alt)}" style="max-width:100%;border-radius:8px;margin:2px 0;display:block;cursor:pointer;" onclick="window.open('${content.src}','_blank')">`;
   } else {
-    inner = formatMsg(content.val);
+    inner = waToHtml(content.val);
   }
 
   if (role === 'bot') {
-    const sender = isFirst ? '<div class="bubble-sender">🤖 Sofia — Agente Pinetree</div>' : '';
+    const sender = isFirst ? '<div class="bubble-sender">🐾 Bolotta Pet</div>' : '';
     const timestamp = isLast ? `<div class="bubble-time">${time}</div>` : '';
     bubble.innerHTML = `${sender}${inner}${timestamp}`;
   } else {
@@ -570,31 +314,18 @@ function removeTyping() {
   if (t) t.remove();
 }
 
-function escapeHtml(str) {
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-
-function formatMsg(str) {
-  const parts = [];
-  const imgRegex = /!\[([^\]]*)\]\((https?:\/\/[^)]+)\)/g;
-  let last = 0, match;
-  while ((match = imgRegex.exec(str)) !== null) {
-    if (match.index > last) parts.push({ type: 'text', val: str.slice(last, match.index) });
-    parts.push({ type: 'img', alt: match[1], src: match[2] });
-    last = match.index + match[0].length;
-  }
-  if (last < str.length) parts.push({ type: 'text', val: str.slice(last) });
-
-  return parts.map(p => {
-    if (p.type === 'img') {
-      return `<img src="${p.src}" alt="${escapeHtml(p.alt)}" style="max-width:100%;border-radius:8px;margin:4px 0;display:block;cursor:pointer;" onclick="window.open('${p.src}','_blank')">`;
-    }
-    return escapeHtml(p.val)
-      .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
-      .replace(/_(.*?)_/g,   '<em>$1</em>')
-      .replace(/~(.*?)~/g,   '<s>$1</s>')
-      .replace(/\n/g, '<br>');
-  }).join('');
+function updatePhase(fase) {
+  const map = {
+    boas_vindas:      'phase-1',
+    identificar_pet:  'phase-2',
+    escolher_servico: 'phase-3',
+    agendamento:      'phase-4',
+    confirmar:        'phase-5',
+    encerramento:     'phase-6'
+  };
+  document.querySelectorAll('.phase-item').forEach(el => el.classList.remove('active'));
+  const id = map[fase];
+  if (id) document.getElementById(id)?.classList.add('active');
 }
 
 function setSendDisabled(val) {
@@ -620,11 +351,7 @@ async function sendMessage() {
     const res = await fetch(WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: text,
-        sessionId: SESSION_ID,
-        timestamp: new Date().toISOString()
-      })
+      body: JSON.stringify({ session_id: SESSION_ID, mensagem: text })
     });
 
     removeTyping();
@@ -632,14 +359,9 @@ async function sendMessage() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const data = await res.json();
-    const item = Array.isArray(data) ? data[0] : data;
-    let reply = '';
-    if (typeof item === 'string')  reply = item;
-    else if (item.output)          reply = item.output;
-    else if (item.message)         reply = item.message;
-    else if (item.response)        reply = item.response;
-    else if (item.text)            reply = item.text;
-    else                           reply = JSON.stringify(item);
+    const reply = data.resposta ?? data.message ?? data.output ?? data.text ?? JSON.stringify(data);
+
+    if (data.fase) updatePhase(data.fase);
 
     addBubble(reply, 'bot', now());
 
@@ -653,36 +375,26 @@ async function sendMessage() {
   document.getElementById('msg-input').focus();
 }
 
-function resetChat(restoreEmpty = true) {
+async function resetChat() {
+  try {
+    await fetch(`http://bolotta.valorgarantido.com/chat/reset?session_id=${SESSION_ID}`, { method: 'POST' });
+  } catch (_) {}
+
   const messages = document.getElementById('messages');
+  messages.innerHTML = `
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">🐾</div>
+      <div class="empty-title">Olá! Tudo pronto.</div>
+      <div class="empty-desc">Inicie uma conversa para testar o agente de atendimento da Bolotta Pet.</div>
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="sendQuick('oi')">👋 Dizer oi</button>
+        <button class="quick-btn" onclick="sendQuick('quero agendar um banho')">🛁 Agendar banho</button>
+        <button class="quick-btn" onclick="sendQuick('quais serviços vocês oferecem?')">📋 Ver serviços</button>
+      </div>
+    </div>`;
   messageCount = 0;
   SESSION_ID = 'session_' + Math.random().toString(36).slice(2, 10);
-
-  if (!restoreEmpty) {
-    messages.innerHTML = '';
-    return;
-  }
-
-  if (currentMode === 'receptivo') {
-    messages.innerHTML = `
-      <div class="empty-state" id="empty-state">
-        <div class="empty-icon">🌲</div>
-        <div class="empty-title">Olá! Tudo pronto.</div>
-        <div class="empty-desc">Inicie uma conversa para testar o agente de atendimento da Pine Tree Farm.</div>
-        <div class="quick-btns">
-          <button class="quick-btn" onclick="sendQuick('oi')">👋 Dizer oi</button>
-          <button class="quick-btn" onclick="sendQuick('quero informações sobre aniversário')">🎉 Perguntar sobre aniversário</button>
-          <button class="quick-btn" onclick="sendQuick('quero saber sobre colônia de férias')">🏕️ Perguntar sobre colônia</button>
-        </div>
-      </div>`;
-  } else {
-    messages.innerHTML = `
-      <div class="empty-state-ativo" id="empty-state">
-        <div class="empty-icon">📤</div>
-        <div class="empty-title">Contato Ativo</div>
-        <div class="empty-desc">Selecione um lead na barra lateral para simular um formulário e iniciar o atendimento ativo.</div>
-      </div>`;
-  }
+  document.querySelectorAll('.phase-item').forEach(el => el.classList.remove('active'));
 }
 </script>
 </body>
